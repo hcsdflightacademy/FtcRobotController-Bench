@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode;
 
 import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.util.ElapsedTime;
@@ -20,30 +21,30 @@ public class BenchLinearOpMode extends LinearOpMode {
 
     // Declare OpMode members.
     private ElapsedTime runtime = new ElapsedTime();
-    private DcMotor benchMotor;
+    //private DcMotor benchMotor;
 
     @Override
     public void runOpMode() {
-        benchMotor = hardwareMap.get(DcMotor.class, "motor");
-        double tgtPower = 0;
+
+        waitForStart();
+        //benchMotor = hardwareMap.get(DcMotor.class, "motor");
+        //double tgtPower = 0;
+        telemetry.addData("message:", "test");
 
         telemetry.addData("Status", "Initialized");
         telemetry.update();
 
         // Wait for the game to start (driver presses START)
-        waitForStart();
-        runtime.reset();
 
         // run until the end of the match (driver presses STOP)
-        while (opModeIsActive()) {
-            tgtPower = gamepad1.left_stick_y;
-            benchMotor.setPower(tgtPower);
+        //while (opModeIsActive()) {
+            //tgtPower = gamepad1.left_stick_y;
+            //benchMotor.setPower(tgtPower);
 
             // Show the elapsed game time.
-            telemetry.addData("Status", "Run Time: " + runtime.toString());
-            telemetry.addData("benchMotor target power: ", tgtPower);
-            telemetry.addData("benchMotor actual power: ", benchMotor.getPower());
-            telemetry.update();
+            //telemetry.addData("Status", "Run Time: " + runtime.toString());
+            //telemetry.addData("benchMotor target power: ", tgtPower);
+            //telemetry.addData("benchMotor actual power: ", benchMotor.getPower());
+            //telemetry.update();
         }
-    }
 }

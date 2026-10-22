@@ -45,34 +45,37 @@ public class Jarvis_Auto_2 extends LinearOpMode {
 
         jarvis.imu.resetYaw();
 
-        Pose2D targetPos1 = new Pose2D(DistanceUnit.INCH, 52 , 0, AngleUnit.DEGREES, 0);
-        Pose2D targetPos2 = new Pose2D(DistanceUnit.INCH, 52, 0, AngleUnit.DEGREES, -90);
-        Pose2D targetPos3 = new Pose2D(DistanceUnit.INCH, 52, 96, AngleUnit.DEGREES, -90);
-        Pose2D targetPos4 = new Pose2D(DistanceUnit.INCH, 10, 96, AngleUnit.DEGREES, -90);
+        Pose2D hiveRightShoot = new Pose2D(DistanceUnit.INCH, 49, -15, AngleUnit.DEGREES, -180);
+        Pose2D hiveLeftShoot = new Pose2D(DistanceUnit.INCH, 60, 108, AngleUnit.DEGREES, 0);
+        Pose2D leftPark = new Pose2D(DistanceUnit.INCH, 0, 101, AngleUnit.DEGREES, 0);
+        Pose2D rightPark = new Pose2D(DistanceUnit.INCH, 5, 75, AngleUnit.DEGREES, 0);
+        Pose2D flowerRight = new Pose2D (DistanceUnit.INCH, 87, -9, AngleUnit.DEGREES, -90);
+        Pose2D flowerUp = new Pose2D(DistanceUnit.INCH, 123, 66, AngleUnit.DEGREES, 0);
+        Pose2D flowerLeft = new Pose2D(DistanceUnit.INCH, 45, 103, AngleUnit.DEGREES, 90);
+        Pose2D flowerDown = new Pose2D(DistanceUnit.INCH, 11, 25, AngleUnit.DEGREES, 180);
 
-        goToPose(targetPos1, 5, 20);
+        goToPose(hiveRightShoot, 5, 20);
         telemetry.addData("Position 1 Reached","Hopefully");
         telemetry.update();
-        goToPose(targetPos2, 5, 20);
         telemetry.addData("Position 1 Reached","Hopefully");
         telemetry.update();
 
 
 
         delay(0.5);
-        goToPose(targetPos2, 5, 20);
+        goToPose(hiveRightShoot, 5, 20);
         telemetry.addData("Position 2 Reached","Hopefully");
         telemetry.update();
         jarvis.shootTheBall();
-        delay(10);
+        delay(5);
         jarvis.stopShooting();
 
         delay(.5);
-        goToPose(targetPos3, 5, 20);
+        goToPose(hiveRightShoot, 5, 20);
         telemetry.addData("Position 3 Reached","Hopefully");
         telemetry.update();
 
-        goToPose(targetPos4, 5, 20);
+        goToPose(leftPark, 5, 20);
         telemetry.addData("Position 1 Reached","Hopefully");
         telemetry.update();
 

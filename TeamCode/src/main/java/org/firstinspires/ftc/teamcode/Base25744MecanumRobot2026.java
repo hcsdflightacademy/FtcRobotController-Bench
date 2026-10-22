@@ -179,7 +179,7 @@ public class Base25744MecanumRobot2026 {
     public void shootTheBall() {
         //shooterMotor.setPower(-1.0);
         shooterMotor.setVelocity(1200);
-        kickerMotor.setVelocity(-700);
+        kickerMotor.setVelocity(-1000);
         //kickerMotor.setPower(0.001);
     }
 
@@ -213,6 +213,7 @@ public class Base25744MecanumRobot2026 {
         leftFlowerServo.setPosition(0.20); // smaller values lowers left servo
         rightFlowerServo.setPosition(0.60); // larger values lowers right servo
     }
+
 
 
 

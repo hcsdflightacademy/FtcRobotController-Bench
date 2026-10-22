@@ -49,9 +49,9 @@ public class Jarvis_Auto_1 extends LinearOpMode {
             jarvis.imu.resetYaw();
 
             Pose2D targetPos1 = new Pose2D(DistanceUnit.INCH,52 , 0, AngleUnit.DEGREES, 0);
-            Pose2D targetPos2 = new Pose2D(DistanceUnit.INCH, 52, 0, AngleUnit.DEGREES, -90);
-            Pose2D targetPos3 = new Pose2D(DistanceUnit.INCH, 10, 0, AngleUnit.DEGREES, -90);
-            Pose2D targetPos4 = new Pose2D(DistanceUnit.INCH, 10, 79, AngleUnit.DEGREES, -90);
+            Pose2D targetPos2 = new Pose2D(DistanceUnit.INCH, 52, 0, AngleUnit.DEGREES, -180);
+            Pose2D targetPos3 = new Pose2D(DistanceUnit.INCH, 10, 0, AngleUnit.DEGREES, -180);
+            Pose2D targetPos4 = new Pose2D(DistanceUnit.INCH, 10, 79, AngleUnit.DEGREES, -180);
 
             goToPose(targetPos1, 5, 20);
             telemetry.addData("Position 1 Reached","Hopefully");

@@ -63,6 +63,11 @@ public class Base25744MecanumRobot2026 {
         intakeMotor = hwMap.get(DcMotorEx.class,"intake motor");
         shooterMotor = hwMap.get(DcMotorEx.class, "shooter motor");
         shooterMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
+        //PID Control
+        //default: 10, 0, 0, 12 PIDF
+        //experiment with d
+        shooterMotor.setVelocityPIDFCoefficients(4.5, 0.0, 0.1, 14);
+
         kickerMotor = hwMap.get(DcMotorEx.class, "kicker motor");
         kickerMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         // Get a reference to the sensor
@@ -105,6 +110,7 @@ public class Base25744MecanumRobot2026 {
         limelight.pipelineSwitch(0);
         //Starts polling for data.  If you neglect to call start(), getLatestResult() will return null.
         limelight.start();
+
 
 
     }

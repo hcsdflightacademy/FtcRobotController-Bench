@@ -100,6 +100,7 @@ public class Jarvis_Teleop extends OpMode {
         if(gamepad2.right_trigger_pressed) {
             jarvis.shootTheBall();
             telemetry.addData("Shooter Velocity: ", jarvis.shooterMotor.getVelocity());
+            telemetry.addData("PID", jarvis.shooterMotor.getPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER));
             telemetry.addData("Kicker Velocity: ", jarvis.kickerMotor.getVelocity());
         }else {
             jarvis.stopShooting();

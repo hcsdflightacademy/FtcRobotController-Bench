@@ -23,6 +23,8 @@ import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.Pose2D;
 
+import java.lang.reflect.Constructor;
+
 public class Base25744MecanumRobot2026 {
     // Add all public variable, motors, servos, sensors, etc below
     private DcMotor frontLeftDrive;
@@ -40,10 +42,8 @@ public class Base25744MecanumRobot2026 {
     IMU imu;
     GoBildaPinpointDriver pinpoint;
     Limelight3A limelight;
-
-    // Add any constants used to control the robot here
-
-
+    Servo transfer;
+    //Add any constants used to control the robot here
     // Constructor executed when instance is created
     public Base25744MecanumRobot2026 () {
         // leave blank as most configuration is completed in init() function
@@ -68,7 +68,7 @@ public class Base25744MecanumRobot2026 {
         // Get a reference to the sensor
         pinpoint = hwMap.get(GoBildaPinpointDriver.class, "pinpoint");
         limelight = hwMap.get(Limelight3A.class, "limelight");
-
+        //transfer = hwMap.get(Servo.class, "Transfer feeder");
         //Widens the range of motion for the servos, gets the full angle
         leftFlowerServo.setPwmRange(new PwmControl.PwmRange(500, 2500));
         rightFlowerServo.setPwmRange(new PwmControl.PwmRange(500,2500));
@@ -166,10 +166,12 @@ public class Base25744MecanumRobot2026 {
 
     public void runIntake(){
         intakeMotor.setPower(-1.0);
+        Agitator.setPower(1.0);
     }
 
     public void runIntakeBackwards(){
         intakeMotor.setPower(1.0);
+        Agitator.setPower(-1.0);
     }
 
     public void stopIntake(){
@@ -178,8 +180,8 @@ public class Base25744MecanumRobot2026 {
 
     public void shootTheBall() {
         //shooterMotor.setPower(-1.0);
-        shooterMotor.setVelocity(1200);
-        kickerMotor.setVelocity(-1000);
+        shooterMotor.setVelocity(900);
+        kickerMotor.setVelocity(-700);
         //kickerMotor.setPower(0.001);
     }
 

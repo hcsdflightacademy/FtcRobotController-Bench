@@ -66,7 +66,7 @@ public class Base25744MecanumRobot2026 {
         //PID Control
         //default: 10, 0, 0, 12 PIDF
         //experiment with d
-        shooterMotor.setVelocityPIDFCoefficients(4.5, 0.0, 0.1, 14);
+        shooterMotor.setVelocityPIDFCoefficients(60, 0, 0, 15.2);
 
         kickerMotor = hwMap.get(DcMotorEx.class, "kicker motor");
         kickerMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
@@ -189,6 +189,10 @@ public class Base25744MecanumRobot2026 {
         shooterMotor.setVelocity(900);
         kickerMotor.setVelocity(-700);
         //kickerMotor.setPower(0.001);
+    }
+
+    public void reverseShoot() {
+        shooterMotor.setVelocity(-100);
     }
 
     public void stopShooting() {

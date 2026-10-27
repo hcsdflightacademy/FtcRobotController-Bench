@@ -117,6 +117,11 @@ public class Jarvis_Teleop extends OpMode {
         }
 
 
+        if (gamepad2.x) {
+            jarvis.reverseShoot();
+        }
+
+
 
 
 

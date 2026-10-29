@@ -66,7 +66,7 @@ public class Jarvis_Auto_2 extends LinearOpMode {
         goToPose(hiveRightShoot, 5, 20);
         telemetry.addData("Position 2 Reached","Hopefully");
         telemetry.update();
-        jarvis.shootTheBall();
+        jarvis.turnShooterOn();
         delay(5);
         jarvis.stopShooting();
 

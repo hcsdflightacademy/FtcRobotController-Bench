@@ -33,6 +33,7 @@ public class Base25744MecanumRobot2026 {
     DcMotor backRightDrive;
     DcMotor Agitator;
     Servo Feeder;
+    Servo gateServo;
     ServoImplEx rightFlowerServo;
     ServoImplEx leftFlowerServo;;
     DcMotorEx intakeMotor;
@@ -42,6 +43,8 @@ public class Base25744MecanumRobot2026 {
     IMU imu;
     GoBildaPinpointDriver pinpoint;
     Limelight3A limelight;
+    double currentPosition;
+
     Servo transfer;
     //Add any constants used to control the robot here
     // Constructor executed when instance is created
@@ -62,6 +65,7 @@ public class Base25744MecanumRobot2026 {
         Agitator = hwMap.get(DcMotor.class, "Agitator");
         intakeMotor = hwMap.get(DcMotorEx.class,"intake motor");
         shooterMotor = hwMap.get(DcMotorEx.class, "shooter motor");
+        gateServo = hwMap.get(Servo.class, "gate servo");
         shooterMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         //PID Control
         //default: 10, 0, 0, 12 PIDF
@@ -73,6 +77,7 @@ public class Base25744MecanumRobot2026 {
         // Get a reference to the sensor
         pinpoint = hwMap.get(GoBildaPinpointDriver.class, "pinpoint");
         limelight = hwMap.get(Limelight3A.class, "limelight");
+
         //transfer = hwMap.get(Servo.class, "Transfer feeder");
         //Widens the range of motion for the servos, gets the full angle
         leftFlowerServo.setPwmRange(new PwmControl.PwmRange(500, 2500));
@@ -184,14 +189,14 @@ public class Base25744MecanumRobot2026 {
         intakeMotor.setPower(0.0);
     }
 
-    public void shootTheBall() {
+    public void turnShooterOn() {
         //shooterMotor.setPower(-1.0);
         shooterMotor.setVelocity(900);
         kickerMotor.setVelocity(-700);
         //kickerMotor.setPower(0.001);
     }
 
-    public void reverseShoot() {
+    public void reverseShooter() {
         shooterMotor.setVelocity(-100);
     }
 
@@ -225,6 +230,28 @@ public class Base25744MecanumRobot2026 {
         leftFlowerServo.setPosition(0.20); // smaller values lowers left servo
         rightFlowerServo.setPosition(0.60); // larger values lowers right servo
     }
+
+    public void openGate (){
+        // raise the servo gate and allow the pollen into the shooter
+        gateServo.setPosition(1.0);
+    }
+    public void closeGate (){
+        // lower the servo gate and prevent the pollen from going into the shooter
+        // this is the expected starting position
+        gateServo.setPosition(0.79);
+    }
+
+    public void increaseGateAngle (){
+        currentPosition = gateServo.getPosition();
+        gateServo.setPosition(currentPosition + 0.01);
+
+    }
+    public void decreaseGateAngle (){
+        currentPosition = gateServo.getPosition();
+        gateServo.setPosition(currentPosition - 0.01);
+
+    }
+
 
 
 

@@ -83,43 +83,53 @@ public class Jarvis_Teleop extends OpMode {
         }
 
          if (gamepad2.a){
-            jarvis.runIntake();
-            telemetry.addData("Intake velocity", jarvis.intakeMotor.getVelocity());
+            //jarvis.runIntake();
+            //telemetry.addData("Intake velocity", jarvis.intakeMotor.getVelocity());
+             jarvis.closeGate();
         }else{
              jarvis.stopIntake();
          }
 
         if (gamepad2.y) {
-            jarvis.runIntakeBackwards();
-            telemetry.addData("Intake velocity", jarvis.intakeMotor.getVelocity());
+            //jarvis.runIntakeBackwards();
+            //telemetry.addData("Intake velocity", jarvis.intakeMotor.getVelocity());
+            jarvis.openGate();
         }else {
             jarvis.stopIntake();
         }
+        telemetry.addData("Gate Servo", jarvis.currentPosition);
 
 
         if(gamepad2.right_trigger_pressed) {
-            jarvis.shootTheBall();
+            //1.shoot ball 2. open gate 3. pushball
+            jarvis.turnShooterOn();
             telemetry.addData("Shooter Velocity: ", jarvis.shooterMotor.getVelocity());
             telemetry.addData("PID", jarvis.shooterMotor.getPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER));
             telemetry.addData("Kicker Velocity: ", jarvis.kickerMotor.getVelocity());
+            // add if statement to control gate when shooter up to speed
+            jarvis.openGate();
+            jarvis.pushTheBall();
         }else {
+            jarvis.stopPushing();
+            jarvis.closeGate();
             jarvis.stopShooting();
             telemetry.addData("Shooter Velocity: ", jarvis.shooterMotor.getVelocity());
             telemetry.addData("Kicker Velocity: ", jarvis.kickerMotor.getVelocity());
         }
 
 
-        if (gamepad2.left_trigger_pressed) {
-            jarvis.pushTheBall();
-
-        }else {
-            jarvis.stopPushing();
-        }
+//        if (gamepad2.left_trigger_pressed) {
+//            jarvis.pushTheBall();
+//
+//        }else {
+//            jarvis.stopPushing();
+//        }
 
 
         if (gamepad2.x) {
-            jarvis.reverseShoot();
+            jarvis.reverseShooter();
         }
+
 
 
 

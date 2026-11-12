@@ -17,6 +17,7 @@ import java.util.List;
 @TeleOp(name="Jarvis: Teleop", group="Iterative OpMode")
 public class Jarvis_Teleop extends OpMode {
     private ElapsedTime runtime = new ElapsedTime();
+
     Base25744MecanumRobot2026 jarvis = new Base25744MecanumRobot2026();
 
     /*
@@ -83,16 +84,17 @@ public class Jarvis_Teleop extends OpMode {
         }
 
          if (gamepad2.a){
-            //jarvis.runIntake();
-            //telemetry.addData("Intake velocity", jarvis.intakeMotor.getVelocity());
+            jarvis.runIntake();
+            telemetry.addData("Intake velocity", jarvis.intakeMotor.getVelocity());
+
              jarvis.closeGate();
         }else{
              jarvis.stopIntake();
          }
 
         if (gamepad2.y) {
-            //jarvis.runIntakeBackwards();
-            //telemetry.addData("Intake velocity", jarvis.intakeMotor.getVelocity());
+            jarvis.runIntakeBackwards();
+            telemetry.addData("Intake velocity", jarvis.intakeMotor.getVelocity());
             jarvis.openGate();
         }else {
             jarvis.stopIntake();
@@ -107,23 +109,17 @@ public class Jarvis_Teleop extends OpMode {
             telemetry.addData("PID", jarvis.shooterMotor.getPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER));
             telemetry.addData("Kicker Velocity: ", jarvis.kickerMotor.getVelocity());
             // add if statement to control gate when shooter up to speed
-            jarvis.openGate();
-            jarvis.pushTheBall();
         }else {
             jarvis.stopPushing();
-            jarvis.closeGate();
             jarvis.stopShooting();
             telemetry.addData("Shooter Velocity: ", jarvis.shooterMotor.getVelocity());
             telemetry.addData("Kicker Velocity: ", jarvis.kickerMotor.getVelocity());
         }
 
-
-//        if (gamepad2.left_trigger_pressed) {
-//            jarvis.pushTheBall();
-//
-//        }else {
-//            jarvis.stopPushing();
-//        }
+    if (gamepad2.right_trigger_pressed && jarvis.shooterMotor.getVelocity() > 805) {
+        jarvis.openGate();
+        jarvis.pushTheBall();
+    }
 
 
         if (gamepad2.x) {

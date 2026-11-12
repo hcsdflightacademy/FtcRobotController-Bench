@@ -14,6 +14,7 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.IMU;
+import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 import com.qualcomm.robotcore.hardware.PwmControl;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.hardware.ServoImplEx;
@@ -37,13 +38,18 @@ public class Base25744MecanumRobot2026 {
     ServoImplEx rightFlowerServo;
     ServoImplEx leftFlowerServo;;
     DcMotorEx intakeMotor;
-    DcMotorEx shooterMotor;
+   public DcMotorEx shooterMotor;
     DcMotorEx kickerMotor;
     // This declares the IMU needed to get the current direction the robot is facing
     IMU imu;
     GoBildaPinpointDriver pinpoint;
     Limelight3A limelight;
     double currentPosition;
+
+
+
+
+
 
     Servo transfer;
     //Add any constants used to control the robot here
@@ -70,7 +76,11 @@ public class Base25744MecanumRobot2026 {
         //PID Control
         //default: 10, 0, 0, 12 PIDF
         //experiment with d
-        shooterMotor.setVelocityPIDFCoefficients(60, 0, 0, 15.2);
+        //shooterMotor.setVelocityPIDFCoefficients(60, 0, 0, 15.2);
+
+        //This is maybe PID???
+        shooterMotor.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER,
+                new PIDFCoefficients(10, 0, 0, 12));
 
         kickerMotor = hwMap.get(DcMotorEx.class, "kicker motor");
         kickerMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
@@ -115,6 +125,8 @@ public class Base25744MecanumRobot2026 {
         limelight.pipelineSwitch(0);
         //Starts polling for data.  If you neglect to call start(), getLatestResult() will return null.
         limelight.start();
+
+
 
 
 
@@ -177,12 +189,13 @@ public class Base25744MecanumRobot2026 {
 
     public void runIntake(){
         intakeMotor.setPower(-1.0);
-        Agitator.setPower(1.0);
+        Agitator.setPower(-1.0);
     }
 
     public void runIntakeBackwards(){
         intakeMotor.setPower(1.0);
-        Agitator.setPower(-1.0);
+        Agitator.setPower(1.0);
+
     }
 
     public void stopIntake(){
@@ -191,8 +204,10 @@ public class Base25744MecanumRobot2026 {
 
     public void turnShooterOn() {
         //shooterMotor.setPower(-1.0);
-        shooterMotor.setVelocity(900);
-        kickerMotor.setVelocity(-700);
+        shooterMotor.setVelocity(830);
+        kickerMotor.setVelocity(-650);
+
+
         //kickerMotor.setPower(0.001);
     }
 
@@ -210,7 +225,7 @@ public class Base25744MecanumRobot2026 {
     }
     public void pushTheBall() {
         Feeder.setPosition(1.0);
-        Agitator.setPower(1.0);
+        Agitator.setPower(-1.0);
         intakeMotor.setPower(-0.3);
  }
     public void stopPushing() {

@@ -76,11 +76,11 @@ public class Base25744MecanumRobot2026 {
         //PID Control
         //default: 10, 0, 0, 12 PIDF
         //experiment with d
-        //shooterMotor.setVelocityPIDFCoefficients(60, 0, 0, 15.2);
+        shooterMotor.setVelocityPIDFCoefficients(60, 0, 0, 15.2);
 
         //This is maybe PID???
-        shooterMotor.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER,
-                new PIDFCoefficients(10, 0, 0, 12));
+        //shooterMotor.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER,
+               // new PIDFCoefficients(10, 0, 0, 12));
 
         kickerMotor = hwMap.get(DcMotorEx.class, "kicker motor");
         kickerMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
@@ -109,9 +109,9 @@ public class Base25744MecanumRobot2026 {
         imu = hwMap.get(IMU.class, "imu");
         // This needs to be changed to match the orientation on your robot
         RevHubOrientationOnRobot.LogoFacingDirection logoDirection =
-                RevHubOrientationOnRobot.LogoFacingDirection.UP;
+                RevHubOrientationOnRobot.LogoFacingDirection.BACKWARD;
         RevHubOrientationOnRobot.UsbFacingDirection usbDirection =
-                RevHubOrientationOnRobot.UsbFacingDirection.FORWARD;
+                RevHubOrientationOnRobot.UsbFacingDirection.UP;
 
         RevHubOrientationOnRobot orientationOnRobot = new
                 RevHubOrientationOnRobot(logoDirection, usbDirection);
@@ -199,6 +199,7 @@ public class Base25744MecanumRobot2026 {
     }
 
     public void stopIntake(){
+        Agitator.setPower(0.0);
         intakeMotor.setPower(0.0);
     }
 
@@ -212,6 +213,7 @@ public class Base25744MecanumRobot2026 {
     }
 
     public void reverseShooter() {
+        // Don't turn on kicker
         shooterMotor.setVelocity(-100);
     }
 
@@ -225,13 +227,13 @@ public class Base25744MecanumRobot2026 {
     }
     public void pushTheBall() {
         Feeder.setPosition(1.0);
-        Agitator.setPower(-1.0);
-        intakeMotor.setPower(-0.3);
+        //Agitator.setPower(-1.0);
+        //intakeMotor.setPower(-0.3);
  }
     public void stopPushing() {
         Feeder.setPosition(0.5);
-        Agitator.setPower(0.0);
-        intakeMotor.setPower(0.0);
+        //Agitator.setPower(0.0);
+        //intakeMotor.setPower(0.0);
  }
 
     public void raiseFlowerArms(){

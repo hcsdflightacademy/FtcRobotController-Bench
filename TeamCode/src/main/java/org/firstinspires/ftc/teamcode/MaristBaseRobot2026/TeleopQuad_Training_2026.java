@@ -4,13 +4,14 @@ Modified by michaudc 2017, 2023, 2024
 */
 package org.firstinspires.ftc.teamcode.MaristBaseRobot2026;
 
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 
 
 @TeleOp(name="MaristBot2026: Quad Training 2026", group="Training")
-//@Disabled
+@Disabled
 public class TeleopQuad_Training_2026 extends OpMode {
 
     // Create instance of MaristBaseRobot2024

@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.MaristBaseRobot2026;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
@@ -13,7 +14,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.Pose2D;
 
 
 @Autonomous(name="Auto_Test_2026_ODO", group="Test Autos")
-//@Disabled
+@Disabled
 public class Auto_Test_2026_ODO extends LinearOpMode {
 
     /* Declare OpMode members. */

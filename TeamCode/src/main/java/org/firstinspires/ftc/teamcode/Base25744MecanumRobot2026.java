@@ -8,6 +8,9 @@ package org.firstinspires.ftc.teamcode;
 // Don't put any gamepad button mappings in this file
 
 import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
+import com.qualcomm.hardware.limelightvision.LLResult;
+import com.qualcomm.hardware.limelightvision.LLResultTypes;
+import com.qualcomm.hardware.limelightvision.LLStatus;
 import com.qualcomm.hardware.limelightvision.Limelight3A;
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
 import com.qualcomm.robotcore.hardware.DcMotor;
@@ -20,15 +23,18 @@ import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.hardware.ServoImplEx;
 import com.qualcomm.robotcore.util.Range;
 
+import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.Pose2D;
 
 import java.lang.reflect.Constructor;
+import java.util.List;
 
 public class Base25744MecanumRobot2026 {
     // Add all public variable, motors, servos, sensors, etc below
-    private DcMotor frontLeftDrive;
+    private Telemetry kTelemetry;  // This is local telemetry based on telemetry instance passed in init()
+    DcMotor frontLeftDrive;
     DcMotor frontRightDrive;
     DcMotor backLeftDrive;
     DcMotor backRightDrive;
@@ -38,12 +44,15 @@ public class Base25744MecanumRobot2026 {
     ServoImplEx rightFlowerServo;
     ServoImplEx leftFlowerServo;;
     DcMotorEx intakeMotor;
-   public DcMotorEx shooterMotor;
+    public DcMotorEx shooterMotor;
+    final double kShooterTargetVelocity = 820;
     DcMotorEx kickerMotor;
     // This declares the IMU needed to get the current direction the robot is facing
     IMU imu;
     GoBildaPinpointDriver pinpoint;
     Limelight3A limelight;
+    private LLStatus cameraStatus;
+    private LLResult cameraResult;
     double currentPosition;
 
 
@@ -59,7 +68,8 @@ public class Base25744MecanumRobot2026 {
     }
 
     /* Initialize all Hardware components */
-    public void init(HardwareMap hwMap) {
+    public void init(HardwareMap hwMap, Telemetry tm) {
+        kTelemetry = tm;
         //  Add all HardwareMap calls and complete initial configuration
         frontLeftDrive = hwMap.get(DcMotor.class, "front left");
         frontRightDrive = hwMap.get(DcMotor.class, "front right");
@@ -205,7 +215,7 @@ public class Base25744MecanumRobot2026 {
 
     public void turnShooterOn() {
         //shooterMotor.setPower(-1.0);
-        shooterMotor.setVelocity(830);
+        shooterMotor.setVelocity(kShooterTargetVelocity);
         kickerMotor.setVelocity(-650);
 
 
@@ -229,12 +239,12 @@ public class Base25744MecanumRobot2026 {
         Feeder.setPosition(1.0);
         //Agitator.setPower(-1.0);
         //intakeMotor.setPower(-0.3);
- }
+    }
     public void stopPushing() {
         Feeder.setPosition(0.5);
         //Agitator.setPower(0.0);
         //intakeMotor.setPower(0.0);
- }
+    }
 
     public void raiseFlowerArms(){
         leftFlowerServo.setPosition(0.475); // larger values raise left servo
@@ -269,10 +279,51 @@ public class Base25744MecanumRobot2026 {
 
     }
 
+    public void updateCamera(){
+        cameraStatus = limelight.getStatus();
+//        kTelemetry.addData("Name", "%s",
+//                cameraStatus.getName());
+//        kTelemetry.addData("LL", "Temp: %.1fC, CPU: %.1f%%, FPS: %d",
+//                cameraStatus.getTemp(), cameraStatus.getCpu(),(int)cameraStatus.getFps());
+//        kTelemetry.addData("Pipeline", "Index: %d, Type: %s",
+//                cameraStatus.getPipelineIndex(), cameraStatus.getPipelineType());
 
+        cameraResult = limelight.getLatestResult();
+        if (cameraResult.isValid()) {
+            // Access general information
+            double captureLatency = cameraResult.getCaptureLatency();
+            double targetingLatency = cameraResult.getTargetingLatency();
+            double parseLatency = cameraResult.getParseLatency();
+            //kTelemetry.addData("LL Latency", captureLatency + targetingLatency);
+            //kTelemetry.addData("Parse Latency", parseLatency);
+            //kTelemetry.addData("tx", cameraResult.getTx());
+            //kTelemetry.addData("txnc", cameraResult.getTxNC());
+            //kTelemetry.addData("ty", cameraResult.getTy());
+            //kTelemetry.addData("tync", cameraResult.getTyNC());
 
-
-
+            // Access fiducial results
+            List<LLResultTypes.FiducialResult> fiducialResults = cameraResult.getFiducialResults();
+            for (LLResultTypes.FiducialResult fr : fiducialResults) {
+                kTelemetry.addData("Fiducial", "ID: %d, Family: %s, X: %.2f, Y: %.2f", fr.getFiducialId(), fr.getFamily(), fr.getTargetXDegrees(), fr.getTargetYDegrees());
+            }
+        } else {
+            kTelemetry.addData("Limelight", "No data available");
+        }
+    }
+    public double getBestCameraTargetX(){
+        if (cameraResult.isValid()){
+            return cameraResult.getTx();
+        } else {
+            return 0.0;
+        }
+    }
+    public double getBestCameraTargetY(){
+        if (cameraResult.isValid()){
+            return cameraResult.getTy();
+        } else {
+            return 0.0;
+        }
+    }
 
     //  Add methods to operate all servos and get data from any sensors
     public void configurePinpoint(){

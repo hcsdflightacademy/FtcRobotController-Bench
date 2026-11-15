@@ -26,7 +26,7 @@ public class Jarvis_Teleop extends OpMode {
     @Override
     public void init() {
         // Any code to configure/initialize jarvis should be in init(hardwareMap) method of Base25744MecanumRobot2026
-        jarvis.init(hardwareMap);
+        jarvis.init(hardwareMap, telemetry);
 
         // Tell the driver that initialization is complete.
         telemetry.addData("Status", "Initialized");
@@ -57,12 +57,14 @@ public class Jarvis_Teleop extends OpMode {
         //telemetry.addLine("Push your robot around to see it track");
         telemetry.addLine("Press B to reset the position");
 
+        jarvis.updateCamera();
+
         // If you press the A button, then you reset the Yaw to be zero from the way
         // the robot is currently pointing
         if (gamepad1.start) {
             jarvis.imu.resetYaw();
         }
-        // If you press the left bumper, you get a drive from the point of view of the robot
+        // If you press the right bumper, you get a drive from the point of view of the robot
         // (much like driving an RC vehicle)
         if (gamepad1.right_bumper) {
             jarvis.drive(-gamepad1.left_stick_y, gamepad1.left_stick_x, gamepad1.right_stick_x);
@@ -95,10 +97,10 @@ public class Jarvis_Teleop extends OpMode {
             //1.shoot ball 2. open gate 3. pushball
             jarvis.turnShooterOn();
             telemetry.addData("Shooter Velocity: ", jarvis.shooterMotor.getVelocity());
-            telemetry.addData("PID", jarvis.shooterMotor.getPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER));
+            //telemetry.addData("PID", jarvis.shooterMotor.getPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER));
             telemetry.addData("Kicker Velocity: ", jarvis.kickerMotor.getVelocity());
             // add if statement to control gate when shooter up to speed
-            if (jarvis.shooterMotor.getVelocity() >= 650) {
+            if (jarvis.shooterMotor.getVelocity() >= jarvis.kShooterTargetVelocity*0.95) {
                 jarvis.openGate();
                 jarvis.pushTheBall();
             }
@@ -128,40 +130,9 @@ public class Jarvis_Teleop extends OpMode {
 
         jarvis.pinpoint.update();
         Pose2D pose2D = jarvis.pinpoint.getPosition();
-
         telemetry.addData("X coordinate (IN)", pose2D.getX(DistanceUnit.INCH));
         telemetry.addData("Y coordinate (IN)", pose2D.getY(DistanceUnit.INCH));
         telemetry.addData("Heading angle (DEGREES)", pose2D.getHeading(AngleUnit.DEGREES));
-
-        LLStatus status = jarvis.limelight.getStatus();
-//        telemetry.addData("Name", "%s",
-//                status.getName());
-//        telemetry.addData("LL", "Temp: %.1fC, CPU: %.1f%%, FPS: %d",
-//                status.getTemp(), status.getCpu(),(int)status.getFps());
-//        telemetry.addData("Pipeline", "Index: %d, Type: %s",
-//                status.getPipelineIndex(), status.getPipelineType());
-
-        LLResult result = jarvis.limelight.getLatestResult();
-        if (result.isValid()) {
-            // Access general information
-            double captureLatency = result.getCaptureLatency();
-            double targetingLatency = result.getTargetingLatency();
-            double parseLatency = result.getParseLatency();
-            //telemetry.addData("LL Latency", captureLatency + targetingLatency);
-            //telemetry.addData("Parse Latency", parseLatency);
-            telemetry.addData("tx", result.getTx());
-            //telemetry.addData("txnc", result.getTxNC());
-            telemetry.addData("ty", result.getTy());
-            //telemetry.addData("tync", result.getTyNC());
-
-            // Access fiducial results
-            List<LLResultTypes.FiducialResult> fiducialResults = result.getFiducialResults();
-            for (LLResultTypes.FiducialResult fr : fiducialResults) {
-                telemetry.addData("Fiducial", "ID: %d, Family: %s, X: %.2f, Y: %.2f", fr.getFiducialId(), fr.getFamily(), fr.getTargetXDegrees(), fr.getTargetYDegrees());
-            }
-        } else {
-            telemetry.addData("Limelight", "No data available");
-        }
 
         //  Add any telemetry with instructions specific to this OpMode
 

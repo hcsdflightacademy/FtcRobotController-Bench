@@ -64,7 +64,7 @@ import java.util.List;
  *
  */
 @TeleOp(name = "Jarvis: Field Relative Mecanum Drive", group = "Robot")
-//@Disabled
+@Disabled
 public class JarvisTeleopMecanumFieldRelativeDrive extends OpMode {
     // This declares the four motors needed
     DcMotor frontLeftDrive;

@@ -25,7 +25,7 @@ public class Jarvis_Auto_2 extends LinearOpMode {
     @Override
     public void runOpMode() {
         // Any code to configure/initialize jarvis should be in init(hardwareMap) method of Base25744MecanumRobot2026
-        jarvis.init(hardwareMap);
+        jarvis.init(hardwareMap, telemetry);
 
         telemetry.addData("Status", "Initialized");
         telemetry.update();

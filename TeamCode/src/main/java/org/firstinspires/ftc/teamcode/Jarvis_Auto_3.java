@@ -49,10 +49,10 @@ public class Jarvis_Auto_3 extends LinearOpMode {
         Pose2D hiveLeftShoot = new Pose2D(DistanceUnit.INCH, 60, 108, AngleUnit.DEGREES, 0);
         Pose2D leftPark = new Pose2D(DistanceUnit.INCH, 0, 101, AngleUnit.DEGREES, 0);
         Pose2D rightPark = new Pose2D(DistanceUnit.INCH, 5, 75, AngleUnit.DEGREES, 0);
-        Pose2D flowerRight = new Pose2D (DistanceUnit.INCH, 87, -9, AngleUnit.DEGREES, -90);
-        Pose2D flowerUp = new Pose2D(DistanceUnit.INCH, 123, 66, AngleUnit.DEGREES, 0);
-        Pose2D flowerLeft = new Pose2D(DistanceUnit.INCH, 45, 103, AngleUnit.DEGREES, 90);
-        Pose2D flowerDown = new Pose2D(DistanceUnit.INCH, 11, 25, AngleUnit.DEGREES, 180);
+        Pose2D flowerRight = new Pose2D (DistanceUnit.INCH, 88, -8, AngleUnit.DEGREES, -90);
+        Pose2D flowerUp = new Pose2D(DistanceUnit.INCH, 120, 67, AngleUnit.DEGREES, 0);
+        Pose2D flowerLeft = new Pose2D(DistanceUnit.INCH, 45, 99, AngleUnit.DEGREES, 90);
+        Pose2D flowerDown = new Pose2D(DistanceUnit.INCH, 13,22,  AngleUnit.DEGREES, 180);
 
 
 

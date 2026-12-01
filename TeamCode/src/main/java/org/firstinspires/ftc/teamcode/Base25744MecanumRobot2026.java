@@ -55,7 +55,19 @@ public class Base25744MecanumRobot2026 {
     private LLResult cameraResult;
     double currentPosition;
 
-
+    // Below are Pose2D positions for the BioBuzz game
+    Pose2D hiveRightShoot = new Pose2D(DistanceUnit.INCH, 49, -15, AngleUnit.DEGREES, -180);
+    Pose2D hiveLeftShoot = new Pose2D(DistanceUnit.INCH, 60, 108, AngleUnit.DEGREES, 0);
+    Pose2D leftPark = new Pose2D(DistanceUnit.INCH, 0, 101, AngleUnit.DEGREES, 0);
+    Pose2D rightPark = new Pose2D(DistanceUnit.INCH, 5, 75, AngleUnit.DEGREES, 0);
+    Pose2D flowerRight = new Pose2D (DistanceUnit.INCH, 88, -8, AngleUnit.DEGREES, -90);
+    Pose2D flowerUp = new Pose2D(DistanceUnit.INCH, 120, 67, AngleUnit.DEGREES, 0);
+    Pose2D flowerLeft = new Pose2D(DistanceUnit.INCH, 45, 99, AngleUnit.DEGREES, 90);
+    Pose2D flowerDown = new Pose2D(DistanceUnit.INCH, 13,22,  AngleUnit.DEGREES, 180);
+    Pose2D boomerangrightlow = new Pose2D(DistanceUnit.INCH, 17, 5, AngleUnit.DEGREES, 0);
+    Pose2D boomerangrighthigh = new Pose2D(DistanceUnit.INCH, 64, -2, AngleUnit.DEGREES, 90);
+    Pose2D boomeranglefthigh = new Pose2D(DistanceUnit.INCH, 66, 94, AngleUnit.DEGREES, -90);
+    Pose2D boomerangleftlow = new Pose2D(DistanceUnit.INCH, 19, 94, AngleUnit.DEGREES, 0);
 
 
 
@@ -86,7 +98,7 @@ public class Base25744MecanumRobot2026 {
         //PID Control
         //default: 10, 0, 0, 12 PIDF
         //experiment with d
-        shooterMotor.setVelocityPIDFCoefficients(60, 0, 0, 15.2);
+        shooterMotor.setVelocityPIDFCoefficients(80, 0, 0, 15.2);
 
         //This is maybe PID???
         //shooterMotor.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER,
@@ -166,6 +178,9 @@ public class Base25744MecanumRobot2026 {
     public void drive(double forward, double right, double rotate) {
         // This calculates the power needed for each wheel based on the amount of forward,
         // strafe right, and rotate
+        kTelemetry.addData("forward", forward);
+        kTelemetry.addData("right", right);
+        kTelemetry.addData("rotate", rotate);
         double frontLeftPower = forward + right + rotate;
         double frontRightPower = forward - right - rotate;
         double backRightPower = forward + right - rotate;
@@ -190,13 +205,12 @@ public class Base25744MecanumRobot2026 {
         backLeftDrive.setPower(maxSpeed * (backLeftPower / maxPower));
         backRightDrive.setPower(maxSpeed * (backRightPower / maxPower));
 
-        //telemetry.addData("front left power", frontLeftDrive.getPower());
-        //telemetry.addData("front right power", frontRightDrive.getPower());
-        //telemetry.addData("back left power", backLeftDrive.getPower());
-        //telemetry.addData("back right power", backRightDrive.getPower());
+        //kTelemetry.addData("front left power", frontLeftDrive.getPower());
+        //kTelemetry.addData("front right power", frontRightDrive.getPower());
+        kTelemetry.addData("back left power", backLeftDrive.getPower());
+        kTelemetry.addData("back right power", backRightDrive.getPower());
 
     }
-
     public void runIntake(){
         intakeMotor.setPower(-1.0);
         Agitator.setPower(-1.0);

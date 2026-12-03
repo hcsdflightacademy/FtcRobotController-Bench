@@ -50,12 +50,12 @@ public class Jarvis_Teleop extends OpMode {
     @Override
     public void loop() {
         telemetry.addData("Status", "Run Time: " + runtime.toString());
-        telemetry.addLine("Press A to reset Yaw");
-        telemetry.addLine("Hold left bumper to drive in robot relative");
+        telemetry.addLine("Press START to reset Yaw");
+        telemetry.addLine("Hold right bumper to drive in robot relative");
         //telemetry.addLine("The left joystick sets the robot direction");
         //telemetry.addLine("Moving the right joystick left and right turns the robot");
         //telemetry.addLine("Push your robot around to see it track");
-        telemetry.addLine("Press B to reset the position");
+        telemetry.addLine("Press B to reset the PinPoint position");
 
         jarvis.updateCamera();
 

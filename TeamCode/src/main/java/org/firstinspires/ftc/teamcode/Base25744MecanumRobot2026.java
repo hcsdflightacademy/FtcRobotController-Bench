@@ -98,7 +98,7 @@ public class Base25744MecanumRobot2026 {
         //PID Control
         //default: 10, 0, 0, 12 PIDF
         //experiment with d
-        shooterMotor.setVelocityPIDFCoefficients(80, 0, 0, 15.2);
+        shooterMotor.setVelocityPIDFCoefficients(80, 0, 0, 17.2);
 
         //This is maybe PID???
         //shooterMotor.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER,
@@ -160,7 +160,9 @@ public class Base25744MecanumRobot2026 {
             double theta = Math.atan2(forward, right);
             double r = Math.hypot(right, forward);
 
-            // Second, rotate angle by the angle the robot is pointing
+        kTelemetry.addData("field Fw Ri Ro", "%.2f %.2f %.2f", forward, right, rotate);
+
+        // Second, rotate angle by the angle the robot is pointing
             theta = AngleUnit.normalizeRadians(theta -
                     imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.RADIANS));
 
@@ -178,9 +180,7 @@ public class Base25744MecanumRobot2026 {
     public void drive(double forward, double right, double rotate) {
         // This calculates the power needed for each wheel based on the amount of forward,
         // strafe right, and rotate
-        kTelemetry.addData("forward", forward);
-        kTelemetry.addData("right", right);
-        kTelemetry.addData("rotate", rotate);
+        kTelemetry.addData("robot Fw Ri Ro", "%.2f %.2f %.2f", forward, right, rotate);
         double frontLeftPower = forward + right + rotate;
         double frontRightPower = forward - right - rotate;
         double backRightPower = forward + right - rotate;
